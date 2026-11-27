@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog</title>
+
+    <style>
+
+        /* Light Mode Variables */
+        :root {
+            --bg: #f4f4f4;
+            --text: #222222;
+            --card: white;
+            --accent: #007bff;
+        }
+
+        /* Dark Mode Variables */
+        body.dark {
+            --bg: #121212;
+            --text: white;
+            --card: #242424;
+            --accent: #ff9800;
+        }
+
+        /* Main Styling */
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        /* Top Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Blog Cards */
+        .card {
+            background: var(--card);
+            color: var(--text);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .date {
+            color: gray;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="navbar">
+
+        <h1>My Blog</h1>
+
+        <button id="themeBtn">Dark mode</button>
+
+    </div>
+
+    <!-- Blog Post 1 -->
+    <div class="card">
+
+        <h2>Welcome to My Blog</h2>
+
+        <p class="date">27 November 2026</p>
+
+        <p>
+            Welcome to my personal blog.
+            Here I share my thoughts, experiences
+            and interesting stories.
+        </p>
+
+    </div>
+
+    <!-- Blog Post 2 -->
+    <div class="card">
+
+        <h2>Learning Web Development</h2>
+
+        <p class="date">26 November 2026</p>
+
+        <p>
+            Web development is an interesting skill.
+            HTML, CSS and JavaScript help us
+            create beautiful and interactive websites.
+        </p>
+
+    </div>
+
+    <script>
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        let savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+
+            document.body.classList.add("dark");
+            themeBtn.textContent = "Light mode";
+
+        }
+
+        themeBtn.addEventListener("click", function() {
+
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+
+                themeBtn.textContent = "Light mode";
+
+                localStorage.setItem("theme", "dark");
+
+            } else {
+
+                themeBtn.textContent = "Dark mode";
+
+                localStorage.setItem("theme", "light");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
